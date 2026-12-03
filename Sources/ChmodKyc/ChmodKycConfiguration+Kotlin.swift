@@ -143,6 +143,22 @@ private extension ChmodKycConfiguration.Typography {
     }
 }
 
+private extension ChmodKycConfiguration.Illustration {
+    var kotlinValue: Illustration {
+        Illustration(light: light, dark: dark, bundlePath: bundle.bundlePath)
+    }
+}
+
+private extension ChmodKycConfiguration.Illustrations {
+    var kotlinValue: SdkConfig.Illustrations {
+        SdkConfig.Illustrations(
+            welcome: welcome?.kotlinValue,
+            document: document?.kotlinValue,
+            liveness: liveness?.kotlinValue
+        )
+    }
+}
+
 private extension ChmodKycConfiguration.Appearance {
     var kotlinValue: SdkConfig.Appearance {
         SdkConfig.Appearance(
@@ -150,7 +166,8 @@ private extension ChmodKycConfiguration.Appearance {
             light: light.kotlinValue,
             dark: dark.kotlinValue,
             typography: typography.kotlinValue,
-            shapes: SdkConfig.Shapes(preset: corners.kotlinValue)
+            shapes: SdkConfig.Shapes(preset: corners.kotlinValue),
+            illustrations: illustrations.kotlinValue
         )
     }
 }

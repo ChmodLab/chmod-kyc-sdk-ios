@@ -15,8 +15,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "ChmodKycKit",
-            url: "https://github.com/ChmodLab/chmod-kyc-sdk-ios/releases/download/chmod-kyc-sdk-ios-v1.0.0/ChmodKycKit.xcframework.zip",
-            checksum: "1a1c5a046e903454cdc5533eb2549946b4305fa31b1a00e5743c92f6c1283c5f"
+            url: "https://github.com/ChmodLab/chmod-kyc-sdk-ios/releases/download/chmod-kyc-sdk-ios-v1.1.0/ChmodKycKit.xcframework.zip",
+            checksum: "be60b4d8d1d2e936a9753fde3d38ae0c4955731a627054a18da42fd8a9dc76c0"
         ),
         .binaryTarget(
             name: "ChmodLivenessIOS",

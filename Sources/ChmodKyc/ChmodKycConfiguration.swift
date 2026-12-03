@@ -141,25 +141,56 @@ extension ChmodKycConfiguration {
         }
     }
 
+    public struct Illustration: Equatable, Sendable {
+        public var light: String
+        public var dark: String?
+        public var bundle: Bundle
+
+        public init(light: String, dark: String? = nil, bundle: Bundle = .main) {
+            self.light = light
+            self.dark = dark
+            self.bundle = bundle
+        }
+    }
+
+    public struct Illustrations: Equatable, Sendable {
+        public var welcome: Illustration?
+        public var document: Illustration?
+        public var liveness: Illustration?
+
+        public init(
+            welcome: Illustration? = nil,
+            document: Illustration? = nil,
+            liveness: Illustration? = nil
+        ) {
+            self.welcome = welcome
+            self.document = document
+            self.liveness = liveness
+        }
+    }
+
     public struct Appearance: Equatable, Sendable {
         public var theme: Theme
         public var corners: CornerStyle
         public var light: ThemeColors
         public var dark: ThemeColors
         public var typography: Typography
+        public var illustrations: Illustrations
 
         public init(
             theme: Theme = Defaults.theme,
             corners: CornerStyle = Defaults.corners,
             light: ThemeColors = Defaults.lightColors,
             dark: ThemeColors = Defaults.darkColors,
-            typography: Typography = Typography()
+            typography: Typography = Typography(),
+            illustrations: Illustrations = Illustrations()
         ) {
             self.theme = theme
             self.corners = corners
             self.light = light
             self.dark = dark
             self.typography = typography
+            self.illustrations = illustrations
         }
     }
 
